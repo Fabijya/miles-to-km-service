@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Перевод миль в километры</title>
+    <style>
+        body {
+            font-family: system-ui, Arial, sans-serif;
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 0 20px;
+            background: #f5f5f5;
+        }
+        h1 { color: #222; }
+        form {
+            background: #fff;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            padding: 10px 18px;
+            font-size: 16px;
+            background: #2d6cdf;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover { background: #1f55b8; }
+        .result { color: #1a7f37; margin-top: 18px; font-size: 18px; }
+        .error  { color: #c62828; margin-top: 18px; }
+        .api-hint {
+            margin-top: 24px;
+            font-size: 14px;
+            color: #555;
+        }
+        code { background: #eee; padding: 2px 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Мили → Километры</h1>
+    <form method="post">
+        <label for="miles">Расстояние в милях:</label>
+        <input type="number" step="any" min="0" id="miles"
+               name="miles" value="{{ miles_value }}" required>
+        <button type="submit">Перевести</button>
+    </form>
+
+    {% if result %}
+        <p class="result">{{ result }}</p>
+    {% endif %}
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <p class="api-hint">
+        Есть JSON API: <code>/api/convert?miles=10</code>
+    </p>
+</body>
+</html>
+
+
